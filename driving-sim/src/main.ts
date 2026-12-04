@@ -4,6 +4,7 @@ import { InputManager } from './controls/inputManager';
 import { createInitialVehicleState, DEFAULT_VEHICLE_CONFIG, stepVehiclePhysics } from './physics/vehiclePhysics';
 import type { CameraMode, VehicleState } from './physics/types';
 import { createCarRig, syncCarRig } from './render/carMesh';
+import { TrackEffects } from './render/effects';
 import { buildTestTrack } from './render/sceneBuilder';
 import { queryHudElements, updateHud } from './ui/hud';
 import './style.css';
@@ -28,6 +29,7 @@ function init(): void {
 
   const carRig = createCarRig(DEFAULT_VEHICLE_CONFIG);
   scene.add(carRig.root);
+  const effects = new TrackEffects(scene);
 
   let state: VehicleState = createInitialVehicleState(DEFAULT_VEHICLE_CONFIG);
   const audio = new EngineAudio();
@@ -122,6 +124,7 @@ function init(): void {
 
     input.triggerHaptic(state.bumpIntensity, maxSlip);
     audio.update(state.rpm, currentInput.throttle, maxSlip, state.bumpIntensity, speedMps);
+    effects.update(state, frameDt);
 
     syncCarRig(carRig, state, currentInput.brake > 0.1 || currentInput.handbrake);
     updateCamera(frameDt);
