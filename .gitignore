@@ -1,21 +1,6 @@
-# Local skills reference directory (separate git repo)
-open-sdlc-skills/
-
-# Node / Next.js
 node_modules/
-frontend/.next/
-frontend/out/
-frontend/dist/
-frontend/coverage/
-
-# Go binaries
-backend/bin/
-backend/server
-
-# Environment & OS
-.env
-.env.local
+dist/
 .DS_Store
-
-# E2E screenshots / temp artifacts
-e2e/screenshots/*.png
+*.log
+.env
+.env.*
