@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Mobile Driving Simulator</title>
+  </head>
+  <body>
+    <canvas id="sim-canvas"></canvas>
+
+    <div class="hud-top">
+      <div class="telemetry-panel">
+        <div class="speed-row">
+          <span id="hud-speed" class="speed-value">0</span>
+          <span class="speed-unit">km/h</span>
+          <span id="hud-gear" class="gear-pill">1</span>
+        </div>
+        <div class="rpm-track"><div id="hud-rpm-bar"></div></div>
+        <div class="meta-row">
+          <span><strong id="hud-rpm">850</strong> RPM</span>
+          <span id="hud-gforce">0.00G</span>
+          <span id="hud-surface" data-surface="asphalt">ASPHALT</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="btn-camera" class="tool-btn" type="button">CHASE</button>
+        <button id="btn-audio" class="tool-btn" type="button">SOUND OFF</button>
+        <button id="btn-trans" class="tool-btn" type="button">AUTO</button>
+        <button id="btn-abs" class="tool-btn on" type="button">ABS</button>
+        <button id="btn-tcs" class="tool-btn on" type="button">TCS</button>
+        <button id="btn-gyro" class="tool-btn" type="button">GYRO</button>
+      </div>
+    </div>
+
+    <div class="controls-bottom">
+      <div class="wheel-wrap">
+        <div id="virtual-wheel" role="slider" aria-label="Steering Wheel"></div>
+      </div>
+
+      <div class="pedals-wrap">
+        <div class="shift-col">
+          <button id="btn-shift-up" class="shift-btn" type="button">+</button>
+          <button id="btn-shift-down" class="shift-btn" type="button">-</button>
+        </div>
+        <button id="btn-handbrake" class="pedal" type="button">HB</button>
+        <button id="pedal-brake" class="pedal" type="button">BRAKE</button>
+        <button id="pedal-throttle" class="pedal" type="button">GAS</button>
+      </div>
+    </div>
+
+    <div class="hint-desktop">WASD / Arrows: Drive | Space: Handbrake | C: Camera | G: Auto/Manual | Q/E: Shift</div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
